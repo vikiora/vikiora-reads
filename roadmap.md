@@ -1,0 +1,12 @@
+# Roadmap
+- [x] Store, search, category/subcategory/tag pages, book pages with preview and local pricing
+- [x] Google/Apple sign-in, My Library, protected reader
+- [x] Admin: upload, categories & tags rename/merge, orders, pricing settings
+- [x] Admin access for the owner account
+- [x] Razorpay checkout implementation, provider verification, webhook handler and order confirmation page
+- [x] Dodo checkout implementation, provider verification and signed webhook handler
+- [ ] Complete Razorpay payment/UPI verification (test checkout currently shows cards, netbanking, wallet and pay later; contact form rejects test numbers)
+- [ ] Configure Razorpay webhook in provider dashboard (owner action required)
+- [ ] Complete Dodo checkout verification (connected API key still lacks Products Write permission)
+- [ ] Configure Dodo webhook (requires endpoint setup and DODO_PAYMENTS_WEBHOOK_KEY signing secret)
+- [ ] Live payments (requires live provider connections and provider account verification)
