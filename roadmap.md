@@ -10,3 +10,4 @@
 - [ ] Complete Dodo checkout verification (connected API key still lacks Products Write permission)
 - [ ] Configure Dodo webhook (requires endpoint setup and DODO_PAYMENTS_WEBHOOK_KEY signing secret)
 - [ ] Live payments (requires live provider connections and provider account verification)
+- [ ] Update GitHub main with the latest saved source
