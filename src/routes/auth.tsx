@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: seo({
       title: "Sign in — Vikiora Reads",
-      description: "Sign in with Google or Apple to read your ebooks.",
+      description: "Sign in with Google to read your ebooks.",
       noindex: true,
     }),
   }),
@@ -28,7 +28,8 @@ const GOOGLE_SVG = (
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [busy, setBusy] = useState<"google" | "apple" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const handledCallback = useRef(false);
 
   const finishSignIn = () => {
     const next = sessionStorage.getItem("vk_next");
@@ -40,29 +41,46 @@ function AuthPage() {
   };
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) {
-        finishSignIn();
-      }
-    });
+    const params = new URLSearchParams(window.location.search);
+    const errorParam = params.get("error");
+    const tokenHash = params.get("token_hash");
+    const type = params.get("type");
+
+    if (errorParam && !handledCallback.current) {
+      handledCallback.current = true;
+      window.history.replaceState({}, "", "/auth");
+      toast.error(errorParam);
+    } else if (tokenHash && type === "magiclink" && !handledCallback.current) {
+      handledCallback.current = true;
+      setBusy(true);
+      window.history.replaceState({}, "", "/auth");
+      supabase.auth
+        .verifyOtp({ token_hash: tokenHash, type: "magiclink" })
+        .then(({ error }) => {
+          if (error) {
+            toast.error(error.message || "Sign-in didn't complete. Please try again.");
+            setBusy(false);
+          } else {
+            finishSignIn();
+          }
+        });
+    } else {
+      supabase.auth.getUser().then(({ data }) => {
+        if (data.user) {
+          finishSignIn();
+        }
+      });
+    }
+
     const { data } = supabase.auth.onAuthStateChange((e) => {
       if (e === "SIGNED_IN") finishSignIn();
     });
     return () => data.subscription.unsubscribe();
   }, [navigate]);
 
-  const signIn = async (provider: "google" | "apple") => {
-    setBusy(provider);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: {
-        redirectTo: `${window.location.origin}/auth`,
-      },
-    });
-    if (error) {
-      toast.error(error.message || "Sign-in didn't complete. Please try again.");
-      setBusy(null);
-    }
+  const signInWithGoogle = () => {
+    setBusy(true);
+    window.location.assign("/api/auth/oauth/google");
   };
 
   return (
@@ -78,20 +96,12 @@ function AuthPage() {
         <div className="mt-8 space-y-3">
           <Button
             type="button"
-            disabled={!!busy}
-            onClick={() => signIn("google")}
+            disabled={busy}
+            onClick={signInWithGoogle}
             className="h-12 w-full rounded-full border border-[#747775] bg-[#FFFFFF] text-[14px] font-medium text-[#1F1F1F] hover:bg-[#F2F2F2]"
           >
             {GOOGLE_SVG}
-            <span className="ml-2.5">Continue with Google</span>
-          </Button>
-          <Button
-            type="button"
-            disabled={!!busy}
-            onClick={() => signIn("apple")}
-            className="h-12 w-full rounded-full bg-[#000000] text-[15px] font-medium text-[#FFFFFF] hover:bg-[#1a1a1a]"
-          >
-            Continue with Apple
+            <span className="ml-2.5">{busy ? "Signing in..." : "Continue with Google"}</span>
           </Button>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">No passwords needed.</p>

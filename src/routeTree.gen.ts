@@ -32,6 +32,8 @@ import { Route as CategoryCategorySubcategoryRouteImport } from './routes/catego
 import { Route as AuthenticatedAdminBooksIdRouteImport } from './routes/_authenticated/admin/books.$id'
 import { Route as AuthenticatedAdminBooksNewRouteImport } from './routes/_authenticated/admin/books.new'
 import { Route as ApiPublicCoverIdRouteImport } from './routes/api/public/cover/$id'
+import { Route as ApiAuthOauthGoogleIndexRouteImport } from './routes/api/auth/oauth/google/index'
+import { Route as ApiAuthOauthGoogleCallbackRouteImport } from './routes/api/auth/oauth/google/callback'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -155,6 +157,17 @@ const ApiPublicCoverIdRoute = ApiPublicCoverIdRouteImport.update({
   path: '/api/public/cover/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthOauthGoogleIndexRoute = ApiAuthOauthGoogleIndexRouteImport.update({
+  id: '/api/auth/oauth/google/',
+  path: '/api/auth/oauth/google/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthOauthGoogleCallbackRoute =
+  ApiAuthOauthGoogleCallbackRouteImport.update({
+    id: '/api/auth/oauth/google/callback',
+    path: '/api/auth/oauth/google/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -179,6 +192,8 @@ export interface FileRoutesByFullPath {
   '/admin/books/$id': typeof AuthenticatedAdminBooksIdRoute
   '/admin/books/new': typeof AuthenticatedAdminBooksNewRoute
   '/api/public/cover/$id': typeof ApiPublicCoverIdRoute
+  '/api/auth/oauth/google/callback': typeof ApiAuthOauthGoogleCallbackRoute
+  '/api/auth/oauth/google/': typeof ApiAuthOauthGoogleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -202,6 +217,8 @@ export interface FileRoutesByTo {
   '/admin/books/$id': typeof AuthenticatedAdminBooksIdRoute
   '/admin/books/new': typeof AuthenticatedAdminBooksNewRoute
   '/api/public/cover/$id': typeof ApiPublicCoverIdRoute
+  '/api/auth/oauth/google/callback': typeof ApiAuthOauthGoogleCallbackRoute
+  '/api/auth/oauth/google': typeof ApiAuthOauthGoogleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -228,6 +245,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/books/$id': typeof AuthenticatedAdminBooksIdRoute
   '/_authenticated/admin/books/new': typeof AuthenticatedAdminBooksNewRoute
   '/api/public/cover/$id': typeof ApiPublicCoverIdRoute
+  '/api/auth/oauth/google/callback': typeof ApiAuthOauthGoogleCallbackRoute
+  '/api/auth/oauth/google/': typeof ApiAuthOauthGoogleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -254,6 +273,8 @@ export interface FileRouteTypes {
     | '/admin/books/$id'
     | '/admin/books/new'
     | '/api/public/cover/$id'
+    | '/api/auth/oauth/google/callback'
+    | '/api/auth/oauth/google/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -277,6 +298,8 @@ export interface FileRouteTypes {
     | '/admin/books/$id'
     | '/admin/books/new'
     | '/api/public/cover/$id'
+    | '/api/auth/oauth/google/callback'
+    | '/api/auth/oauth/google'
   id:
     | '__root__'
     | '/'
@@ -302,6 +325,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/books/$id'
     | '/_authenticated/admin/books/new'
     | '/api/public/cover/$id'
+    | '/api/auth/oauth/google/callback'
+    | '/api/auth/oauth/google/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -318,6 +343,8 @@ export interface RootRouteChildren {
   CategoryCategorySubcategoryRoute: typeof CategoryCategorySubcategoryRoute
   CategoryCategoryIndexRoute: typeof CategoryCategoryIndexRoute
   ApiPublicCoverIdRoute: typeof ApiPublicCoverIdRoute
+  ApiAuthOauthGoogleCallbackRoute: typeof ApiAuthOauthGoogleCallbackRoute
+  ApiAuthOauthGoogleIndexRoute: typeof ApiAuthOauthGoogleIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -483,6 +510,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCoverIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/oauth/google/': {
+      id: '/api/auth/oauth/google/'
+      path: '/api/auth/oauth/google'
+      fullPath: '/api/auth/oauth/google/'
+      preLoaderRoute: typeof ApiAuthOauthGoogleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/oauth/google/callback': {
+      id: '/api/auth/oauth/google/callback'
+      path: '/api/auth/oauth/google/callback'
+      fullPath: '/api/auth/oauth/google/callback'
+      preLoaderRoute: typeof ApiAuthOauthGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -541,6 +582,8 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryCategorySubcategoryRoute: CategoryCategorySubcategoryRoute,
   CategoryCategoryIndexRoute: CategoryCategoryIndexRoute,
   ApiPublicCoverIdRoute: ApiPublicCoverIdRoute,
+  ApiAuthOauthGoogleCallbackRoute: ApiAuthOauthGoogleCallbackRoute,
+  ApiAuthOauthGoogleIndexRoute: ApiAuthOauthGoogleIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
