@@ -1,0 +1,11 @@
+{
+  "name": "vikiora-reads",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    {
+      "pattern": "reads.vikiora.com",
+      "custom_domain": true
+    }
+  ]
+}
