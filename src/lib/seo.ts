@@ -1,4 +1,4 @@
-export const SITE_NAME = "vikiora Publications";
+export const SITE_NAME = "Vikiora Reads";
 
 export function seo(opts: { title: string; description: string; url?: string; image?: string | null; type?: string; noindex?: boolean; keywords?: string }) {
   const meta: Array<Record<string, string>> = [
